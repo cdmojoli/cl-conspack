@@ -444,7 +444,8 @@
   `(let ((*intern-symbols* t)) ,@body))
 
 (defun decode-character (header buffer)
-  (let ((len (logand header #b11)))
+  (let* ((bits (logand header #b11))
+         (len (if (zerop bits) 4 bits)))
     (use-bytes len)
     (let ((octets (make-octet-vector len)))
       (fast-read-sequence octets buffer)
