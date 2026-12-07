@@ -216,12 +216,13 @@
     (t (encode-tmap value buffer fixed-header))))
 
 (defun encode-ref-or-value (value buffer &optional fixed-header)
-  (%properties-encode value buffer)
   (if (and (tracking-refs-p)
            (or (not fixed-header) (ref-p fixed-header))
            (written-p value))
       (encode-ref (get-ref-id value) buffer fixed-header)
-      (%encode value buffer fixed-header)))
+      (progn
+        (%properties-encode value buffer)
+        (%encode value buffer fixed-header))))
 
 (defun encode-to-buffer (value fast-io-buffer)
   (with-properties ()
