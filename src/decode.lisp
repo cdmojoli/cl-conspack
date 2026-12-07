@@ -243,7 +243,7 @@
                              (push (list :key new-key) new-data))
                             (t (push datum new-data)))))))))
     (cond (new-data
-           (setf (incomplete-data incomplete) data)
+           (setf (incomplete-data incomplete) new-data)
            (values incomplete nil))
           (t (values hash t)))))
 
