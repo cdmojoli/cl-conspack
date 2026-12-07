@@ -91,7 +91,9 @@
                      using (hash-value v) do
                        (notice-recursively k context)
                        (notice-recursively v context)))
-            ((or string package symbol r-ref pointer))
+            (r-ref
+             (notice-recursively (r-ref-value object) context))
+            ((or string package symbol pointer))
             (t (let ((encoded-alist (encode-object object)))
                  (notice-recursively encoded-alist context)
                  (setf (gethash object (ref-context-encoded-objects context))

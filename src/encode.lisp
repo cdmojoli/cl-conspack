@@ -135,7 +135,7 @@
 
 (defun encode-r-ref (value buffer &optional fixed-header)
   (encode-header +r-ref-header+ buffer fixed-header)
-  (%encode value buffer))
+  (encode-ref-or-value value buffer))
 
 (defun encode-pointer (value buffer &optional fixed-header)
   (encode-header +pointer-header+ buffer fixed-header
