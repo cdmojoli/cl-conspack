@@ -362,7 +362,8 @@
 
 (defun decode-tag (header buffer)
   (let ((id (decode-ref-id header buffer)))
-    (multiple-value-bind (obj complete-p) (decode-value buffer)
+    (multiple-value-bind (obj complete-p)
+        (decode-value buffer nil *current-properties*)
       (cond (complete-p
              ;; Store the complete value in the ref table for later refs.
              (add-ref id obj)
@@ -470,7 +471,8 @@
       (error 'forward-referenced-properties
              :value *current-properties*
              :reason "Properties cannot be a forward ref."))
-    (multiple-value-bind (next-object complete-p) (decode-value buffer)
+    (multiple-value-bind (next-object complete-p)
+        (decode-value buffer nil *current-properties*)
       (cond (complete-p (mark-properties next-object))
             ((not (eq (incomplete-type next-object) :ref))
              (mark-properties (incomplete-value next-object)))
@@ -479,7 +481,7 @@
                       :reason "Cannot set properties of forward ref.")))
       (values next-object complete-p))))
 
-(defun decode-value (buffer &optional header)
+(defun decode-value (buffer &optional header (*current-properties* nil))
   (let ((header (or header (fast-read-byte buffer))))
     (ecase (decode-header header)
       (:boolean (decode-boolean header))
@@ -532,4 +534,3 @@
                             (end-of-file () (setf eof t) (values)))
               until eof
               collect object)))))
-
