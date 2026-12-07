@@ -18,6 +18,7 @@
   (clrhash (ref-context-obj-to-id context))
   (clrhash (ref-context-id-to-obj context))
   (clrhash (ref-context-noticed-objects context))
+  (clrhash (ref-context-encoded-objects context))
   (clrhash (ref-context-written-objects context)))
 
 (defun add-ref (id object &optional (context *ref-context*))
